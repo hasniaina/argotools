@@ -1,0 +1,50 @@
+name: Build Linux & Windows CLI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: cli-linux-x86_64
+            bin_name: argotools
+          - os: windows-latest
+            artifact_name: cli-windows-x86_64
+            bin_name: argotools.exe
+
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        # Modifiez ce chemin si Cargo.toml n'est pas à la racine du dépôt
+        working-directory: .
+
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Configurer le cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Compiler en mode release
+        run: cargo build --release
+
+      - name: Préparer le dossier de sortie
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/release/${{ matrix.bin_name }} dist/
+
+      - name: Publier l'artefact compilé
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: dist/${{ matrix.bin_name }}
+          if-no-files-found: error
