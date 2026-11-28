@@ -1,0 +1,35 @@
+{
+  "game_id": "local_pilot_icon",
+  "name": "Pilot_test",
+  "version": "1.0.0",
+  "executable_linux": "run.sh",
+  "executable_windows": null,
+  "files": [
+    {
+      "path": "data/config.ini",
+      "size": 17,
+      "sha256": "4d964c1e29b289a77da9e920997431537700e99944dbbf4b3e7f1fd28906af8c"
+    },
+    {
+      "path": "emblem.png",
+      "size": 8396,
+      "sha256": "315014730f3b0245abd0630fc6ee38a9a27cc3c2952e301d5b75b3dce4d8dcb9"
+    },
+    {
+      "path": "minusplus/TXT.txt",
+      "size": 16,
+      "sha256": "8d5495d220cf7adf62f2fc2b7af3ea9eb92ccd645c152d1b89dd6776fb54d4ca"
+    },
+    {
+      "path": "run.sh",
+      "size": 31,
+      "sha256": "e079fdfcdf4fbbc7d974e4c9be04ba3268ea829c1c0fcb6625aedd913219acac"
+    },
+    {
+      "path": "version.txt",
+      "size": 15,
+      "sha256": "3690707a3c3c428afe3bd4701dc4e5341b0a232306f10bd89c0782f4c1310769"
+    }
+  ],
+  "sha256": "1009ab33b9ec24fb621768fc1665105381b07fdc9d9dce2a6d60eb7e1ee112b3"
+}
