@@ -20,7 +20,7 @@ struct Args {
     name: String,
 
     #[arg(long = "pkg-version", default_value = "1.0.0")]
-    version: String,
+    pkg_version: String,
 
     #[arg(long)]
     executable_linux: Option<String>,
@@ -155,7 +155,7 @@ pub fn cli() -> Result<()> {
     let manifest = Manifest {
         game_id: args.game_id,
         name: args.name,
-        version: args.version,
+        version: args.pkg_version,
         executable_linux: args.executable_linux,
         executable_windows: args.executable_windows,
         files,
