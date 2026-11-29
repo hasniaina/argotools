@@ -23,7 +23,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
-        # Modifiez ce chemin si Cargo.toml n'est pas à la racine du dépôt
         working-directory: .
 
     steps:
